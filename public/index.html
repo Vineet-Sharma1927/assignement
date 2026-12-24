@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job board</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 640px; padding: 16px; }
+      li {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        list-style: none;
+        margin: 8px 0;
+        padding: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      ul { padding: 0; }
+      input { font-size: 16px; padding: 8px; width: 100%; box-sizing: border-box; }
+      button {
+        font-size: 14px;
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        background: #fff;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      button:hover:not(:disabled) { background: #f3f3f3; }
+      button:disabled { opacity: 0.6; cursor: default; }
+      section { margin-top: 28px; }
+      .empty { color: #666; font-size: 14px; }
+      .error { color: #b00020; font-size: 14px; min-height: 20px; }
+    </style>
+  </head>
+  <body>
+    <h1>Jobs</h1>
+    <input id="search" placeholder="Search by title, company or place" />
+    <p id="error" class="error" role="alert"></p>
+    <ul id="jobs"></ul>
+
+    <section aria-labelledby="saved-heading">
+      <h2 id="saved-heading">Saved jobs (<span id="saved-count">0</span>)</h2>
+      <p id="saved-empty" class="empty">No saved jobs yet.</p>
+      <ul id="saved-jobs"></ul>
+    </section>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
